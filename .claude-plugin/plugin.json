@@ -1,0 +1,23 @@
+{
+  "name": "roshi-cert-manager-mcp",
+  "version": "0.1.0",
+  "description": "100% local Root CA, live Port-443 SNI hot-reload, mDNS & MCP SAN auto-sync, multi-store trust auditing, custom domains, standalone PEM/PFX cert issuance, and encrypted multi-machine CA sync.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "repository": "https://github.com/RIAEvangelist/roshi-cert-manager-mcp",
+  "homepage": "https://riaevangelist.github.io/roshi-cert-manager-mcp/",
+  "license": "MIT",
+  "keywords": [
+    "certificate-manager",
+    "local-https",
+    "root-ca",
+    "tls",
+    "sni",
+    "mdns",
+    "mcp",
+    "local-first"
+  ],
+  "mcpServers": "./.claude-plugin/mcp.json"
+}

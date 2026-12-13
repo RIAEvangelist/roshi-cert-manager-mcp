@@ -1,0 +1,19 @@
+{
+  "name": "roshi-cert-manager-mcp-marketplace",
+  "owner": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "metadata": {
+    "description": "Official plugin marketplace for Roshi's Certificate Manager MCP — unified local Root CA, live Port-443 SNI hot-reload, mDNS SAN auto-sync & trust auditing.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "roshi-cert-manager-mcp",
+      "description": "Local Root CA, live Port-443 SNI hot-reload, mDNS & MCP SAN auto-sync, multi-store trust audit, PEM/PFX issuance & encrypted CA sync.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

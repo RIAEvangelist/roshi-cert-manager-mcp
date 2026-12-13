@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.RIAEvangelist/roshi-cert-manager-mcp",
+  "title": "Roshi's Certificate Manager MCP",
+  "description": "Local Root CA, live Port-443 SNI hot-reload, mDNS SAN auto-sync, trust audit & .roshica sync.",
+  "version": "0.1.0",
+  "websiteUrl": "https://riaevangelist.github.io/roshi-cert-manager-mcp/",
+  "repository": {
+    "url": "https://github.com/RIAEvangelist/roshi-cert-manager-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "roshi-cert-manager-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
