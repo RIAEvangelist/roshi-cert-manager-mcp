@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLI &amp; Issuance — Roshi's Certificate Manager MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" /> Roshi's Certificate Manager MCP</a>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a href="trust.html">Trust &amp; LAN Onboarding</a>
+        <a class="active" href="cli.html">CLI &amp; Issuance</a>
+        <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Standalone CLI, MCP Studio &amp; Certificate Issuance</h1>
+    <p style="color:var(--muted);">Works identically across Hermes, OpenClaw, Antigravity, Codex, Claude Code, VS Code, and standalone scripts. Canonical URL: <code>https://roshi.certs.local/</code> (on-demand).</p>
+
+    <h2>Common CLI Workflows</h2>
+    <pre># Inspect Root CA health, expiry, and SAN coverage matrix
+python run_cli.py doctor
+
+# Hot-sync all Roshi MCP hostnames, single-label mDNS &amp; custom .local domains on Port 443
+python run_cli.py sync
+
+# Open the Certificate Manager Studio dashboard (https://roshi.certs.local/)
+python run_cli.py dashboard
+
+# Launch stdio MCP server (zero-config isolated venv)
+python bootstrap_mcp.py</pre>
+
+    <h2>Key Capabilities</h2>
+    <ul>
+      <li><strong>Dynamic SNI &amp; Custom Domains</strong>: Register custom <code>.local</code> domains on Port 443 with instant SAN reload and zero daemon downtime.</li>
+      <li><strong>Standalone PEM/PFX Issuance</strong>: Preview (<code>dry_run=True</code>) and mint <code>.crt</code>, <code>fullchain.pem</code>, <code>.key</code>, and <code>.pfx</code> certificates signed by the Roshi Local Root CA for Docker, Nginx, Vite, or Postgres.</li>
+      <li><strong>Hosting Controls</strong>: Defaults strictly to <code>local_only</code> (<code>127.0.0.1</code>) with optional Bearer-authenticated Intranet mode, offline QR pairing, single-label mDNS, and automatic open-port fallback.</li>
+    </ul>
+
+    <footer>
+      <span>Roshi's Certificate Manager MCP &middot; <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub Repository</a></span>
+      <a href="index.html">&larr; Back to Overview</a>
+    </footer>
+  </main>
+</body>
+</html>

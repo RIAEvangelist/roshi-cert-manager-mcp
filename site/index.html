@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roshi's Certificate Manager MCP — Local Root CA &amp; Zero-Restart SNI</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" /> Roshi's Certificate Manager MCP</a>
+      <nav class="nav">
+        <a class="active" href="index.html">Overview</a>
+        <a href="trust.html">Trust &amp; LAN Onboarding</a>
+        <a href="cli.html">CLI &amp; Issuance</a>
+        <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>100% Local Root CA, Zero-Restart Port-443 SNI &amp; mDNS SAN Sync (v0.1.0)</h1>
+    <p style="color:var(--muted);max-width:74ch;">
+      Manage one unified Roshi Local Root CA across Windows, macOS, and Linux; hot-reload Port-443 TLS SANs without restarting
+      <code>roshi-server-manager-mcp</code>; audit OS, Node.js, Python, Git, and Firefox trust stores; onboard LAN phones &amp; tablets
+      with 1-tap <code>/trust</code> QR codes; and sync one Root CA across machines via encrypted <code>.roshica</code> bundles.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub Repository &#8599;</a>
+      <a class="btn" href="trust.html">Trust &amp; LAN Onboarding</a>
+      <a class="btn" href="cli.html">CLI &amp; Issuance</a>
+    </div>
+
+    <div class="callout">
+      <strong>100% Local-First Software:</strong> Installed and run locally on <strong>your own machine, device, or private LAN</strong> — never a cloud SaaS.
+      Private keys (<code>roshi-local-ca.key</code>, leaf <code>.key</code> files, and <code>.roshica</code> passphrases) never leave your hardware or enter chat logs.
+    </div>
+
+    <div class="grid">
+      <a class="card" href="trust.html" style="display:block;">
+        <h3>Zero-Restart Dynamic SNI &amp; SAN Matrix &rarr;</h3>
+        <p>Pairs with <code>roshi-server-manager-mcp</code> so new MCPs, single-label mDNS (<code>&lt;machine&gt;-roshi-&lt;svc&gt;.local</code>), custom <code>.local</code> domains, and DHCP LAN IP changes hot-swap on Port 443 cleanly.</p>
+      </a>
+      <a class="card" href="trust.html" style="display:block;">
+        <h3>Multi-Store Trust Audit &amp; LAN /trust QR &rarr;</h3>
+        <p>Audits OS Root stores, Node.js (<code>NODE_EXTRA_CA_CERTS</code>), Python (<code>SSL_CERT_FILE</code>), Git, and Firefox, plus offline QR onboarding for iOS <code>.mobileconfig</code> and Android/Windows/Linux <code>.crt</code>.</p>
+      </a>
+      <a class="card" href="cli.html" style="display:block;">
+        <h3>Custom Domains &amp; Standalone PEM/PFX &rarr;</h3>
+        <p>Add custom <code>.local</code> domains to Port 443 in one click or mint standalone <code>.crt</code> / <code>fullchain.pem</code> / <code>.key</code> / <code>.pfx</code> certs for Docker, Nginx, Vite, or Postgres.</p>
+      </a>
+      <a class="card" href="trust.html" style="display:block;">
+        <h3>Encrypted Multi-Machine CA Sync &rarr;</h3>
+        <p>Export and import AES-256-GCM + PBKDF2-HMAC-SHA256 <code>.roshica</code> bundles so every workstation on your private LAN shares one trusted Local Root CA.</p>
+      </a>
+    </div>
+
+    <h2>Quick Start (Hermes, Antigravity, Codex, Claude Code, VS Code &amp; CLI)</h2>
+    <pre>git clone https://github.com/RIAEvangelist/roshi-cert-manager-mcp.git
+cd roshi-cert-manager-mcp
+
+python run_cli.py doctor
+python run_cli.py sync
+python run_cli.py dashboard   # opens https://roshi.certs.local/</pre>
+
+    <footer>
+      <span>MIT License &middot; Roshi &amp; TWiN Local-First MCP Ecosystem</span>
+      <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+  </main>
+</body>
+</html>

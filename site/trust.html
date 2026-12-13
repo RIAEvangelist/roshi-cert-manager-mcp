@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trust &amp; LAN Onboarding — Roshi's Certificate Manager MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" /> Roshi's Certificate Manager MCP</a>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a class="active" href="trust.html">Trust &amp; LAN Onboarding</a>
+        <a href="cli.html">CLI &amp; Issuance</a>
+        <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Multi-Store Trust Audit, LAN <code>/trust</code> QR &amp; Multi-Machine Sync</h1>
+    <p style="color:var(--muted);">One shared Local Root CA coordinated with <code>https://roshi.servers.local/</code> — never duplicating CAs across MCPs.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>OS &amp; Developer Runtime Trust</h3>
+        <p>Audits Windows CurrentUser/LocalMachine Root, macOS Keychain, Linux <code>ca-certificates</code>, Node.js (<code>NODE_EXTRA_CA_CERTS</code>), Python (<code>SSL_CERT_FILE</code>), Git, and Firefox trust stores — previewing any OS install with <code>dry_run=True</code> first.</p>
+      </div>
+      <div class="card">
+        <h3>1-Tap Mobile &amp; LAN Onboarding</h3>
+        <p>Renders an offline SVG QR code pointing phones/tablets at <code>http://&lt;machine&gt;.local/trust</code> with OS detection, visual SHA-256 fingerprint verification, 1-tap Apple <code>.mobileconfig</code>, and Android/Windows/Linux <code>.crt</code> downloads.</p>
+      </div>
+      <div class="card">
+        <h3>Encrypted <code>.roshica</code> Multi-Machine Sync</h3>
+        <p>Exports and imports AES-256-GCM + PBKDF2-HMAC-SHA256 encrypted bundles so laptops, desktops, and home servers share one Root CA without touching cloud storage.</p>
+      </div>
+      <div class="card">
+        <h3>Safe Root CA Rotation</h3>
+        <p>Requires explicit confirmation (<code>dry_run=False, confirm=True</code>), automatically backs up the previous CA before rotating, and keeps all runtime audit logs outside source repos under <code>TWiN/Roshi-MCP/certs/</code>.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Roshi's Certificate Manager MCP &middot; <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub Repository</a></span>
+      <a href="cli.html">Next: CLI &amp; Issuance &rarr;</a>
+    </footer>
+  </main>
+</body>
+</html>

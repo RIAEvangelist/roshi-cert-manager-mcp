@@ -6,6 +6,9 @@
 <p><strong>100% Local Root CA, Zero-Restart Port-443 SNI Hot-Reload, mDNS &amp; MCP SAN Auto-Sync, Multi-Store Trust Audit, and Encrypted Multi-Machine CA Sync.</strong></p>
 
 <p>
+  <a href="https://riaevangelist.github.io/roshi-cert-manager-mcp/">Documentation Site</a> &middot;
+  <a href="https://riaevangelist.github.io/roshi-cert-manager-mcp/trust.html">Trust &amp; LAN Onboarding</a> &middot;
+  <a href="https://riaevangelist.github.io/roshi-cert-manager-mcp/cli.html">CLI &amp; Issuance</a> &middot;
   <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp">GitHub Repository</a>
 </p>
 
