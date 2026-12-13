@@ -1,0 +1,25 @@
+{
+  "name": "roshi-cert-manager-mcp",
+  "displayName": "Roshi's Certificate Manager MCP",
+  "version": "0.1.0",
+  "description": "100% local Root CA, live Port-443 SNI hot-reload, mDNS & MCP SAN auto-sync, multi-store trust auditing, custom domains, standalone PEM/PFX cert issuance, and encrypted multi-machine CA sync.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-cert-manager-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-cert-manager-mcp",
+  "logo": "assets/logo.png",
+  "daemon": {
+    "port": 8804,
+    "hostname": "roshi.certs.local",
+    "health_path": "/api/v1/health",
+    "args": ["-m", "cert_manager_mcp.cli", "hosting", "serve", "--port", "8804"]
+  },
+  "suggestedPrompts": [
+    "Check the health and expiry of all Roshi local HTTPS certificates, mDNS hostnames, and trust stores",
+    "Reconcile and hot-reload all Roshi MCP SANs and mDNS announcements without restarting Server Manager",
+    "Add a custom local domain myapp.local to Roshi HTTPS and issue a standalone PEM + PFX cert for my Docker service",
+    "Open Roshi's Certificate Manager Studio dashboard and show the LAN QR code to trust HTTPS on my phone"
+  ]
+}
