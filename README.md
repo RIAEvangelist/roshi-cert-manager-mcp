@@ -21,6 +21,19 @@
   <img src="https://img.shields.io/badge/license-MIT-34d399" alt="MIT License" />
 </p>
 
+<p align="center">
+  <strong>Available On:</strong>
+  <a href="https://pypi.org/project/roshi-cert-manager-mcp/">PyPI</a> &middot;
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.RIAEvangelist/roshi-cert-manager-mcp">Official MCP Registry</a> &middot;
+  <a href="https://glama.ai/mcp/servers/RIAEvangelist/roshi-cert-manager-mcp"><strong>Glama Directory</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/RIAEvangelist/roshi-cert-manager-mcp">
+    <img width="380" height="200" src="https://glama.ai/mcp/servers/RIAEvangelist/roshi-cert-manager-mcp/badge" alt="Roshi's Certificate Manager MCP on Glama" />
+  </a>
+</p>
+
 > **100% Local-First**: Runs entirely on your own machine, device, or private LAN — never a cloud SaaS. Your private Root CA keys, issued certificates, and audit vault stay strictly on hardware you control.
 
 </div>
