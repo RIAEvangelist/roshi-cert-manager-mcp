@@ -21,7 +21,10 @@
   </header>
 
   <main class="wrap">
-    <h1>100% Local Root CA, Zero-Restart Port-443 SNI &amp; mDNS SAN Sync (v0.1.0)</h1>
+    <figure style="margin:0 0 1.4rem;border-radius:16px;overflow:hidden;border:1px solid rgba(212,168,83,.45);background:#050b14;">
+      <img src="assets/roshi-cert-manager-mcp-header.png" alt="Roshi's Certificate Manager MCP — Local Root CA &amp; Port-443 SNI Studio" style="display:block;width:100%;height:auto;object-fit:contain;" />
+    </figure>
+    <h1>100% Local Root CA, Zero-Restart Port-443 SNI &amp; mDNS SAN Sync (v0.1.1)</h1>
     <p style="color:var(--muted);max-width:74ch;">
       Manage one unified Roshi Local Root CA across Windows, macOS, and Linux; hot-reload Port-443 TLS SANs without restarting
       <code>roshi-server-manager-mcp</code>; audit OS, Node.js, Python, Git, and Firefox trust stores; onboard LAN phones &amp; tablets
@@ -65,10 +68,18 @@ cd roshi-cert-manager-mcp
 python run_cli.py doctor
 python run_cli.py sync
 python run_cli.py dashboard   # opens https://roshi.certs.local/</pre>
+    <section style="margin:1.6rem 0;">
+      <h2 style="color:#f2cf83;margin:0 0 .65rem;">Zero-Restart Port-443 TLS & Multi-Device Trust</h2>
+      <figure style="margin:0;border-radius:16px;overflow:hidden;border:1px solid rgba(212,168,83,.45);background:#050b14;">
+        <img src="assets/roshi-tls-vault-sanctuary.png" alt="Roshi in a lantern-lit shoji sanctuary levitating a crystalline Local Root CA keyhole-shield prism projecting golden-cyan HTTPS trust onto a laptop, tablet, and smartphone" style="display:block;width:100%;height:auto;object-fit:contain;" loading="lazy" />
+      </figure>
+    </section>
+
 
     <footer>
       <span>MIT License &middot; Roshi &amp; TWiN Local-First MCP Ecosystem</span>
       <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub Repository</a>
+          <span style="display:inline-flex;gap:.45rem;flex-wrap:wrap;">&middot; <a href="https://pypi.org/project/roshi-cert-manager-mcp/" target="_blank" rel="noopener">PyPI</a> &middot; <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">Official MCP Registry</a> &middot; <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">Glama Directory</a></span>
     </footer>
   </main>
 </body>

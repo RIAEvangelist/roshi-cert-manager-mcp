@@ -1,6 +1,6 @@
 """Roshi's Certificate Manager MCP — Unified Local Root CA, Live SNI, mDNS & Trust Studio."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 PLUGIN_ID = "roshi-cert-manager-mcp"
 DISPLAY_NAME = "Roshi's Certificate Manager"
 CANONICAL_HOSTNAME = "roshi.certs.local"
