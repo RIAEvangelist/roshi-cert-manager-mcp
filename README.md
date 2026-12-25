@@ -73,3 +73,27 @@ python bootstrap_mcp.py
 ```
 
 Canonical local dashboard URL: `https://roshi.certs.local/` (managed on-demand via `roshi-server-manager-mcp` at port `8804`).
+
+---
+
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+The documentation site and local status/intranet UI ([`site/app.js`](site/app.js), [`cert_manager_mcp/dashboard.py`](cert_manager_mcp/dashboard.py), [`cert_manager_mcp/lan_share.py`](cert_manager_mcp/lan_share.py)) provide accessible, localized interfaces:
+
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/status announcements, responsive mobile layouts, and keyboard focus management.
+- **10 Languages with RTL Support (`Intl.Locale`):** Browser auto-detection and switcher support for `en`, `es`, `zh-Hans`, `hi`, `ar` (RTL `dir="rtl"`), `pt`, `fr`, `ja`, `ko`, `de`.
+
+---
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's Certificate Manager MCP** (`v0.1.1`) is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first HTTPS Root CA, SNI hot-reload, and security ecosystem:
+
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) | **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront:** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) | **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) | **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+- **Documentation Site:** [https://riaevangelist.github.io/roshi-cert-manager-mcp/](https://riaevangelist.github.io/roshi-cert-manager-mcp/)
+
+## License
+
+MIT License. See [LICENSE](LICENSE). Commercial storefront and ecosystem information: [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/).
