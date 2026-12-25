@@ -37,12 +37,24 @@ def render_dashboard_html() -> str:
     color-scheme: dark;
   }}
   * {{ box-sizing: border-box; }}
+  html, body {{ max-width: 100%; overflow-x: clip; }}
   body {{
     margin: 0; min-height: 100vh;
     background: radial-gradient(circle at 18% 0%, #122139 0%, #08101c 58%);
     color: var(--text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }}
+  .sr-only {{
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }}
+  .skip-link {{
+    position: fixed; top: -120px; left: 16px; z-index: 120;
+    background: #f3d285; color: #08101c; padding: 10px 14px; border-radius: 8px;
+    font-weight: 800; font-size: 13px; border: 2px solid #ffffff; text-decoration: none;
+  }}
+  .skip-link:focus, .skip-link:focus-visible {{ top: 12px; outline: 2px solid var(--cyan); outline-offset: 2px; }}
+  :focus-visible {{ outline: 2px solid var(--cyan); outline-offset: 2px; }}
   a {{ color: var(--cyan); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
   .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
@@ -89,7 +101,15 @@ def render_dashboard_html() -> str:
     padding: 9px 14px; color: var(--muted); font-weight: 600; white-space: nowrap;
   }}
   nav.tabs button.active {{ color: var(--gold-bright); border-bottom-color: var(--gold); background: rgba(212, 168, 83, 0.08); }}
-  main {{ max-width: 1320px; margin: 0 auto; padding: 18px 20px 44px; }}
+  main {{ max-width: 1320px; margin: 0 auto; padding: 18px 20px 44px; min-width: 0; }}
+  @media (max-width: 720px) {{
+    header {{ padding: 10px 12px; }}
+    nav.tabs {{ padding: 10px 12px 0; }}
+    main {{ padding: 14px 12px 36px; }}
+    .grid, .form-row {{ grid-template-columns: minmax(0, 1fr); }}
+    .card {{ padding: 14px; min-width: 0; max-inline-size: 100%; overflow-wrap: break-word; }}
+    .kv {{ grid-template-columns: minmax(0, 1fr); }}
+  }}
   .tab-panel {{ display: none; }}
   .tab-panel.active {{ display: block; }}
   .grid {{ display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }}
@@ -149,6 +169,7 @@ def render_dashboard_html() -> str:
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div id="mokugyo-overlay">
   <div class="moku-stage">
     <div class="moku-ring"></div>
@@ -176,17 +197,17 @@ def render_dashboard_html() -> str:
   </div>
 </header>
 
-<nav class="tabs" role="tablist">
-  <button class="active" data-tab="overview">Overview &amp; Health</button>
-  <button data-tab="matrix">MCP &amp; mDNS SAN Matrix</button>
-  <button data-tab="trust">Trust Stores &amp; LAN Devices</button>
-  <button data-tab="domains">Custom Domains &amp; Issued Certs</button>
-  <button data-tab="lifecycle">CA Sync, Rotation &amp; Audit</button>
+<nav class="tabs" role="tablist" aria-label="Certificate Manager sections">
+  <button id="tabbtn-overview" class="active" role="tab" aria-selected="true" aria-controls="tab-overview" tabindex="0" data-tab="overview">Overview &amp; Health</button>
+  <button id="tabbtn-matrix" role="tab" aria-selected="false" aria-controls="tab-matrix" tabindex="-1" data-tab="matrix">MCP &amp; mDNS SAN Matrix</button>
+  <button id="tabbtn-trust" role="tab" aria-selected="false" aria-controls="tab-trust" tabindex="-1" data-tab="trust">Trust Stores &amp; LAN Devices</button>
+  <button id="tabbtn-domains" role="tab" aria-selected="false" aria-controls="tab-domains" tabindex="-1" data-tab="domains">Custom Domains &amp; Issued Certs</button>
+  <button id="tabbtn-lifecycle" role="tab" aria-selected="false" aria-controls="tab-lifecycle" tabindex="-1" data-tab="lifecycle">CA Sync, Rotation &amp; Audit</button>
 </nav>
 
-<main>
+<main id="main-content" tabindex="-1">
   <!-- TAB 1: OVERVIEW -->
-  <section id="tab-overview" class="tab-panel active">
+  <section id="tab-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-overview">
     <div class="grid" style="margin-bottom:14px;">
       <div class="card gold-edge">
         <div class="card-head">
@@ -236,7 +257,7 @@ def render_dashboard_html() -> str:
   </section>
 
   <!-- TAB 2: MCP & MDNS MATRIX -->
-  <section id="tab-matrix" class="tab-panel">
+  <section id="tab-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-matrix">
     <div class="card">
       <div class="card-head">
         <h2>MCP, Server &amp; mDNS Coverage Matrix</h2>
@@ -266,7 +287,7 @@ def render_dashboard_html() -> str:
   </section>
 
   <!-- TAB 3: TRUST & LAN -->
-  <section id="tab-trust" class="tab-panel">
+  <section id="tab-trust" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-trust">
     <div class="grid">
       <div class="card gold-edge">
         <div class="card-head">
@@ -301,7 +322,7 @@ def render_dashboard_html() -> str:
   </section>
 
   <!-- TAB 4: CUSTOM DOMAINS & ISSUED CERTS -->
-  <section id="tab-domains" class="tab-panel">
+  <section id="tab-domains" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-domains">
     <div class="grid">
       <div class="card">
         <div class="card-head"><h2>Custom Local Domains (Auto-Synced to Port 443 &amp; mDNS)</h2></div>
@@ -347,7 +368,7 @@ def render_dashboard_html() -> str:
   </section>
 
   <!-- TAB 5: CA LIFECYCLE & AUDIT -->
-  <section id="tab-lifecycle" class="tab-panel">
+  <section id="tab-lifecycle" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-lifecycle">
     <div class="grid" style="margin-bottom:14px;">
       <div class="card">
         <div class="card-head"><h2>Multi-Machine Root CA Sync (Encrypted)</h2></div>
@@ -380,9 +401,43 @@ def render_dashboard_html() -> str:
   </section>
 </main>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
+function syncCertDashboardLocale() {{
+  const supported = ['en', 'es', 'zh-Hans', 'hi', 'ar', 'pt', 'fr', 'ja', 'ko', 'de'];
+  let chosen = null;
+  try {{
+    const q = new URLSearchParams(window.location.search || '').get('lang');
+    if (q) chosen = q.trim();
+  }} catch (_) {{}}
+  if (!chosen) {{
+    try {{ chosen = window.localStorage.getItem('roshi_cert_manager_site_lang'); }} catch (_) {{}}
+  }}
+  if (!chosen && typeof navigator !== 'undefined') {{
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : (navigator.language ? [navigator.language] : []);
+    for (const raw of langs) {{
+      const lower = String(raw || '').toLowerCase();
+      const exact = supported.find(c => c.toLowerCase() === lower);
+      if (exact) {{ chosen = exact; break; }}
+      try {{
+        if (typeof Intl !== 'undefined' && typeof Intl.Locale === 'function') {{
+          const loc = new Intl.Locale(raw).maximize();
+          if (loc.language === 'zh') {{ chosen = 'zh-Hans'; break; }}
+          if (supported.includes(loc.language)) {{ chosen = loc.language; break; }}
+        }}
+      }} catch (_) {{}}
+      const base = lower.split('-')[0];
+      if (base === 'zh') {{ chosen = 'zh-Hans'; break; }}
+      if (supported.includes(base)) {{ chosen = base; break; }}
+    }}
+  }}
+  const locale = supported.includes(chosen) ? chosen : 'en';
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+}}
+syncCertDashboardLocale();
+
 const $ = (id) => document.getElementById(id);
 let STATE = null;
 let deferredPrompt = null;
@@ -414,14 +469,40 @@ function esc(s) {{
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
 }}
 
-document.querySelectorAll('nav.tabs button').forEach((btn) => {{
-  btn.addEventListener('click', () => {{
-    document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    $('tab-' + btn.dataset.tab).classList.add('active');
+function activateTabBtn(btn) {{
+  document.querySelectorAll('nav.tabs button').forEach((b) => {{
+    const active = b === btn;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+    b.setAttribute('tabindex', active ? '0' : '-1');
   }});
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+  const panel = $('tab-' + btn.dataset.tab);
+  if (panel) panel.classList.add('active');
+}}
+document.querySelectorAll('nav.tabs button').forEach((btn) => {{
+  btn.addEventListener('click', () => activateTabBtn(btn));
 }});
+(function wireCertTabKeyboard() {{
+  const tablist = document.querySelector('nav.tabs[role="tablist"]');
+  if (!tablist) return;
+  tablist.addEventListener('keydown', (ev) => {{
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx < 0 || !tabs.length) return;
+    const rtl = (document.documentElement.dir || '').toLowerCase() === 'rtl';
+    let next = -1;
+    if (ev.key === 'ArrowRight') next = rtl ? (idx - 1 + tabs.length) % tabs.length : (idx + 1) % tabs.length;
+    else if (ev.key === 'ArrowLeft') next = rtl ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+    else if (ev.key === 'Home') next = 0;
+    else if (ev.key === 'End') next = tabs.length - 1;
+    if (next >= 0) {{
+      ev.preventDefault();
+      activateTabBtn(tabs[next]);
+      tabs[next].focus();
+    }}
+  }});
+}})();
 
 function renderState(st) {{
   STATE = st;

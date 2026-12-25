@@ -6,21 +6,25 @@
   <title>Roshi's Certificate Manager MCP — Local Root CA &amp; Zero-Restart SNI</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_main">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" /> Roshi's Certificate Manager MCP</a>
-      <nav class="nav">
-        <a class="active" href="index.html">Overview</a>
-        <a href="trust.html">Trust &amp; LAN Onboarding</a>
-        <a href="cli.html">CLI &amp; Issuance</a>
-        <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="active" aria-current="page" href="index.html" data-i18n="nav_home">Overview</a>
+        <a href="trust.html" data-i18n="nav_trust">Trust &amp; LAN Onboarding</a>
+        <a href="cli.html" data-i18n="nav_cli">CLI &amp; Issuance</a>
+        <a href="https://github.com/RIAEvangelist/roshi-cert-manager-mcp" target="_blank" rel="noopener" data-i18n="nav_github">GitHub &#8599;</a>
+        <label class="sr-only" for="site-lang-select" data-i18n="lang_label">Language</label>
+        <select id="site-lang-select" class="site-lang-select" aria-label="Language"></select>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="main-content" class="wrap" tabindex="-1">
     <figure style="margin:0 0 1.4rem;border-radius:16px;overflow:hidden;border:1px solid rgba(212,168,83,.45);background:#050b14;">
       <img src="assets/roshi-cert-manager-mcp-header.png" alt="Roshi's Certificate Manager MCP — Local Root CA &amp; Port-443 SNI Studio" style="display:block;width:100%;height:auto;object-fit:contain;" />
     </figure>
